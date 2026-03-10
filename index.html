@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<title>Afrohu pak</title>
+
+<style>
+
+body{
+font-family:Georgia,serif;
+margin:0;
+background:#f5f2ed;
+color:#333;
+text-align:center;
+}
+
+header{
+padding:60px 20px;
+animation:fade 2s;
+}
+
+h1{
+font-size:40px;
+margin-bottom:10px;
+}
+
+.categories{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:15px;
+margin:30px;
+}
+
+button{
+padding:12px 20px;
+border:none;
+border-radius:20px;
+background:#c9a97e;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.books{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:25px;
+padding:40px;
+animation:fade 0.8s;
+}
+
+.book{
+background:white;
+padding:15px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.book:hover{
+transform:translateY(-5px);
+}
+
+.book img{
+width:100%;
+border-radius:6px;
+}
+
+footer{
+margin-top:40px;
+padding:20px;
+font-size:14px;
+color:#666;
+}
+
+@keyframes fade{
+from{opacity:0}
+to{opacity:1}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>📚 Afrohu pak</h1>
+<p>Zgjidh një kategori librash dhe zbulo tituj të rinj</p>
+</header>
+
+<div class="categories">
+
+<button onclick="showCategory('femije')">Fëmijë</button>
+<button onclick="showCategory('adoleshent')">Adoleshentë</button>
+<button onclick="showCategory('fantastike')">Fantastiko-Shkencor</button>
+<button onclick="showCategory('romantik')">Romantik</button>
+<button onclick="showCategory('historik')">Historik</button>
+<button onclick="showCategory('klasike')">Letërsi Klasike</button>
+<button onclick="showCategory('psikologji')">Psikologji</button>
+
+</div>
+
+<div id="books" class="books"></div>
+
+<footer>
+
+© 2026 Afrohu pak  
+<br>
+Naxhije Isaku  
+<br>
+Shkolla “Hafiz Ali Podgorica”
+
+</footer>
+
+<script>
+
+const books={
+
+femije:[
+{title:"Pinoku",author:"Carlo Collodi",img:"https://tse2.mm.bing.net/th/id/OIP.chHCYzJWVMa06JrBlKwzVgHaLS?rs=1&pid=ImgDetMain&o=7&rm=3",desc:"Historia e kukullës prej druri që ëndërron të bëhet djalë i vërtetë."},
+{title:"Heidi",author:"Johanna Spyri",img:"https://tse1.mm.bing.net/th/id/OIP.p-6DmeeuWTpa1nsp-QLNzgHaLS?rs=1&pid=ImgDetMain&o=7&rm=3",desc:"Historia e një vajze që jeton në Alpet zvicerane."},
+{title:"Matilda",author:"Roald Dahl",img:"https://th.bing.com/th/id/R.a3ea8c1b770ca397efd08a5ab408222e?rik=Zj%2b8%2bU7f6OkP7w&pid=ImgRaw&r=0",desc:"Historia e një vajze shumë inteligjente."},
+{title:"Peter Pan",author:"J.M Barrie",img:"https://th.bing.com/th/id/OIP.-9D0HDvCU_MO2qMhYxWW9wHaKe?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3",desc:"Djaloshi që nuk rritet kurrë."},
+{title:"Alice in Wonderland",author:"Lewis Carroll",img:"https://tse2.mm.bing.net/th/id/OIP.8cbsb0Rgh6WVd2XhsOwF5wHaLA?rs=1&pid=ImgDetMain&o=7&rm=3 ",desc:"Një udhëtim fantastik në një botë të çuditshme."},
+{title:"Princi i Vogël",author:"Antoine de Saint-Exupéry",img:"https://tse3.mm.bing.net/th/id/OIP.Jrwc75BGqlg4RNkdYEak_wHaLc?rs=1&pid=ImgDetMain&o=7&rm=3",desc:"Një histori poetike për jetën dhe miqësinë."},
+{title:"Charlie and the Chocolate Factory",author:"Roald Dahl",img:"https://cdn2.penguin.com.au/covers/original/9780241558324.jpg",desc:"Aventura në fabrikën më të famshme të çokollatës."},
+{title:"Harry Potter",author:"J.K Rowling",img:"https://cdn.shopify.com/s/files/1/0338/4872/1545/products/71awKYpDjML_f912537d-4f85-4b0f-ac55-9072396b2561_1200x1200.jpg?v=1599197356",desc:"Historia e një djali që zbulon botën e magjisë."},
+{title:"Narnia",author:"C.S Lewis",img:"https://tse2.mm.bing.net/th/id/OIP.d-xYDXAYO1EhX5__zAYx3wHaKq?rs=1&pid=ImgDetMain&o=7&rm=3",desc:"Aventura në një botë magjike përtej gardërobës."},
+{title:"Tom Sawyer",author:"Mark Twain",img:"https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1692461326i/196840549.jpg",desc:"Aventurat e një djali rebel në Amerikë."}
+],
+
+fantastike:[
+{title:"Dune",author:"Frank Herbert",img:"https://covers.openlibrary.org/b/id/8101356-L.jpg",desc:"Një sagë epike fantastiko-shkencore në një planet të largët."},
+{title:"The Hobbit",author:"J.R.R Tolkien",img:"https://covers.openlibrary.org/b/id/8235230-L.jpg",desc:"Udhëtimi i Bilbo Baggins për të gjetur një thesar."},
+{title:"Lord of the Rings",author:"J.R.R Tolkien",img:"https://covers.openlibrary.org/b/id/8231994-L.jpg",desc:"Beteja epike për të shkatërruar unazën e fuqisë."},
+{title:"Foundation",author:"Isaac Asimov",img:"https://covers.openlibrary.org/b/id/8235264-L.jpg",desc:"Një seri klasike fantastiko-shkencore."},
+{title:"Ender's Game",author:"Orson Scott Card",img:"https://covers.openlibrary.org/b/id/8225630-L.jpg",desc:"Një djalë trajnohet për të shpëtuar njerëzimin."},
+{title:"The Martian",author:"Andy Weir",img:"https://covers.openlibrary.org/b/id/8370221-L.jpg",desc:"Një astronaut mbetet i bllokuar në Mars."},
+{title:"Brave New World",author:"Aldous Huxley",img:"https://covers.openlibrary.org/b/id/8776041-L.jpg",desc:"Një shoqëri futuriste e kontrolluar."},
+{title:"Fahrenheit 451",author:"Ray Bradbury",img:"https://covers.openlibrary.org/b/id/9259256-L.jpg",desc:"Një botë ku librat digjen."},
+{title:"1984",author:"George Orwell",img:"https://covers.openlibrary.org/b/id/7222246-L.jpg",desc:"Një roman distopik për kontrollin totalitar."},
+{title:"Ready Player One",author:"Ernest Cline",img:"https://covers.openlibrary.org/b/id/10594799-L.jpg",desc:"Aventura në një botë virtuale."}
+],
+
+adoleshent:[
+{title:"The Hunger Games",author:"Suzanne Collins",img:"https://covers.openlibrary.org/b/id/8084431-L.jpg",desc:"Një histori distopike për mbijetesë dhe rebelim."},
+{title:"Divergent",author:"Veronica Roth",img:"https://covers.openlibrary.org/b/id/8235117-L.jpg",desc:"Një shoqëri e ndarë në fraksione dhe një vajzë që sfidon sistemin."},
+{title:"The Fault in Our Stars",author:"John Green",img:"https://covers.openlibrary.org/b/id/10594792-L.jpg",desc:"Historia prekëse e dy të rinjve që përballen me sëmundjen."},
+{title:"Percy Jackson",author:"Rick Riordan",img:"https://covers.openlibrary.org/b/id/8228692-L.jpg",desc:"Një djalë zbulon se është bir i një perëndie greke."},
+{title:"The Maze Runner",author:"James Dashner",img:"https://covers.openlibrary.org/b/id/8257893-L.jpg",desc:"Të rinjtë përpiqen të shpëtojnë nga një labirint misterioz."},
+{title:"Looking for Alaska",author:"John Green",img:"https://covers.openlibrary.org/b/id/8235040-L.jpg",desc:"Një histori për miqësinë dhe humbjen."},
+{title:"The Book Thief",author:"Markus Zusak",img:"https://covers.openlibrary.org/b/id/8370225-L.jpg",desc:"Historia e një vajze që gjen ngushëllim te librat gjatë luftës."},
+{title:"Eleanor & Park",author:"Rainbow Rowell",img:"https://covers.openlibrary.org/b/id/8234801-L.jpg",desc:"Një histori dashurie mes dy adoleshentëve të ndryshëm."},
+{title:"Eragon",author:"Christopher Paolini",img:"https://covers.openlibrary.org/b/id/8228695-L.jpg",desc:"Një djalë gjen një vezë dragoi dhe fillon aventura."},
+{title:"Twilight",author:"Stephenie Meyer",img:"https://covers.openlibrary.org/b/id/8235067-L.jpg",desc:"Një histori dashurie mes një vajze dhe një vampiri."}
+],
+
+historik:[
+{title:"War and Peace",author:"Leo Tolstoy",img:"https://covers.openlibrary.org/b/id/8235110-L.jpg",desc:"Një roman epik për luftërat napoleonike."},
+{title:"Les Miserables",author:"Victor Hugo",img:"https://covers.openlibrary.org/b/id/8232001-L.jpg",desc:"Historia e Jean Valjean dhe luftës për drejtësi."},
+{title:"The Book Thief",author:"Markus Zusak",img:"https://covers.openlibrary.org/b/id/8370225-L.jpg",desc:"Historia e një vajze gjatë Luftës së Dytë Botërore."},
+{title:"Wolf Hall",author:"Hilary Mantel",img:"https://covers.openlibrary.org/b/id/8235065-L.jpg",desc:"Historia e Thomas Cromwell në Anglinë e shekullit XVI."},
+{title:"SPQR",author:"Mary Beard",img:"https://covers.openlibrary.org/b/id/10594790-L.jpg",desc:"Historia e Romës së lashtë."},
+{title:"Sapiens",author:"Yuval Noah Harari",img:"https://covers.openlibrary.org/b/id/9259254-L.jpg",desc:"Historia e njerëzimit nga fillimet."},
+{title:"The Diary of Anne Frank",author:"Anne Frank",img:"https://covers.openlibrary.org/b/id/8234890-L.jpg",desc:"Ditari i një vajze hebreje gjatë luftës."},
+{title:"Guns Germs and Steel",author:"Jared Diamond",img:"https://covers.openlibrary.org/b/id/8234150-L.jpg",desc:"Analizë e zhvillimit të qytetërimeve."},
+{title:"The Pillars of the Earth",author:"Ken Follett",img:"https://covers.openlibrary.org/b/id/10523320-L.jpg",desc:"Historia e ndërtimit të një katedraleje mesjetare."},
+{title:"The Name of the Rose",author:"Umberto Eco",img:"https://covers.openlibrary.org/b/id/8234800-L.jpg",desc:"Një mister historik në një manastir mesjetar."}
+],
+
+psikologji:[
+{title:"Thinking Fast and Slow",author:"Daniel Kahneman",img:"https://tse1.mm.bing.net/th/id/OIP.BDM4rH_0rwoU-QqVzhD9JAHaLY?rs=1&pid=ImgDetMain&o=7&rm=3",desc:"Shpjegon mënyrën si funksionon mendja jonë."},
+{title:"Man's Search for Meaning",author:"Viktor Frankl",img:"https://cdn2.penguin.com.au/covers/original/9781846041242.jpg",desc:"Reflektim mbi kuptimin e jetës."},
+{title:"Emotional Intelligence",author:"Daniel Goleman",img:"https://www.envisionyourevolution.com/wp-content/uploads/2020/05/daniel-goleman-emotional-intelligence-1301x2048.jpg",desc:"Rëndësia e inteligjencës emocionale."},
+{title:"Flow",author:"Mihaly Csikszentmihalyi",img:"https://th.bing.com/th/id/R.7177dfe07634de891a2d7d882b12e1ea?rik=GeYxUu0vP4uTHg&pid=ImgRaw&r=0",desc:"Si të arrijmë përqendrim dhe lumturi në punë."},
+{title:"Drive",author:"Daniel Pink",img:"https://tse4.mm.bing.net/th/id/OIP.pchPg6dDCxFJWQp4FYcKPQHaLG?rs=1&pid=ImgDetMain&o=7&rm=3",desc:"Çfarë na motivon në të vërtetë."},
+{title:"The Power of Habit",author:"Charles Duhigg",img:"https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1545854312i/12609433.jpg",desc:"Si formohen zakonet dhe si t'i ndryshojmë."},
+{title:"Atomic Habits",author:"James Clear",img:"https://images.sftcdn.net/images/t_app-cover-l,f_auto/p/2fb2e055-d962-4a66-ba77-0bd860a97898/1978255263/atomic-habits-by-james-clear-screenshot.png",desc:"Ndryshime të vogla për rezultate të mëdha."},
+{title:"Grit",author:"Angela Duckworth",img:"https://m.media-amazon.com/images/I/91fmmjCP6FL._SL1500_.jpg",desc:"Rëndësia e këmbënguljes dhe pasionit."},
+{title:"Mindset",author:"Carol Dweck",img:"https://www.oskareggert.com/content/images/2023/04/mindset-taschenbuch-carol-s-dweck-englisch.webp",desc:"Si mënyra e të menduarit ndikon suksesin."},
+{title:"Quiet",author:"Susan Cain",img:"https://tse1.mm.bing.net/th/id/OIP.1jYCvp5ooF_tka10Z-ErXwHaMA?rs=1&pid=ImgDetMain&o=7&rm=3",desc:"Fuqia e njerëzve introvertë."}
+]
+
+};
+
+function showCategory(category){
+
+let container=document.getElementById("books");
+
+container.innerHTML="";
+
+books[category].forEach(book=>{
+
+container.innerHTML+=`
+
+<div class="book">
+
+<img src="${book.img}">
+
+<h3>${book.title}</h3>
+
+<p><b>${book.author}</b></p>
+
+<p>${book.desc}</p>
+
+</div>
+
+`;
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
